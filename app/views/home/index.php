@@ -23,30 +23,6 @@
 <body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== NAVBAR ==== -->
-  <div id="navbar-main">
-    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand logo" href="#home-section">
-          <img src="assets/img/logo.png" width="221" height="46" alt="Coffee Shop home">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="#home-section">Welcome</a></li>
-            <li class="nav-item"><a class="nav-link" href="#services">We Offer</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">Our Shop</a></li>
-            <li class="nav-item"><a class="nav-link" href="#portfolio">Special</a></li>
-            <li class="nav-item"><a class="nav-link" href="#team">Chef Team</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Get In Touch</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </div>
-
   <!-- ==== HEADERWRAP ==== -->
   <header id="home-section">
     <div id="headerwrap">
@@ -123,100 +99,53 @@
       </div>
     </section>
 
-    <!-- ==== PORTFOLIO ==== -->
-    <section id="portfolio">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <h2 class="text-center">What Special</h2>
-            <hr>
-          </div>
-          <div class="col-lg-8 offset-lg-2 text-center">
-            <p class="large">Here are our special items for our special customers!</p>
-          </div>
+
+<div class="row g-4">
+
+
+
+<?php 
+
+foreach ($products as $product): ?>
+
+    <div class="col-md-4">
+        <div class="grid overlay">
+            <figure>
+     <!-- htmlspecialchars==> Security Protection Against XSS (Cross-Site Scripting) -->
+                <img
+                    class="img-fluid"
+                    src="assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                    width="600"
+                    height="400"
+                    alt="<?php echo htmlspecialchars($product['name']); ?>"
+                    loading="lazy"
+                >
+
+                <figcaption>
+
+                    <h5>
+                        <?php echo htmlspecialchars($product['name']); ?>
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn btn-details"
+                        data-bs-toggle="modal"
+                        data-bs-target="#itemModal"
+                        data-description="<?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?>"
+                    >
+                        More Details
+                    </button>
+
+                </figcaption>
+            </figure>
         </div>
+    </div>
 
-        <div class="row g-4">
-          <!-- PORTFOLIO ITEM 1 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio01.jpg" width="600" height="400" alt="Chocolate cake" loading="lazy">
-                <figcaption>
-                  <h5>Chocolate Cake</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="A cake flavored with chocolate and vanilla. We are sure it will be your favorite!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+<?php endforeach; ?>
 
-          <!-- PORTFOLIO ITEM 2 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio02.jpg" width="600" height="400" alt="Rose cake" loading="lazy">
-                <figcaption>
-                  <h5>Rose Cake</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Going on a date? Take this and you will thank us later!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+</div>
 
-          <!-- PORTFOLIO ITEM 3 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio03.jpg" width="600" height="400" alt="Cookies" loading="lazy">
-                <figcaption>
-                  <h5>Cookies</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Who doesn't love some delicious cookies with warm milk!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 4 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio04.jpg" width="474" height="304" alt="Green tea" loading="lazy">
-                <figcaption>
-                  <h5>Green Tea</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Ready for the best green tea you will ever have!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 5 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio05.jpg" width="600" height="400" alt="Nescafé" loading="lazy">
-                <figcaption>
-                  <h5>Nescafé</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="Make Your Day Tastier with one cup of Nescafé!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <!-- PORTFOLIO ITEM 6 -->
-          <div class="col-md-4">
-            <div class="grid overlay">
-              <figure>
-                <img class="img-fluid" src="assets/img/portfolio/folio06.jpg" width="600" height="400" alt="Cappuccino" loading="lazy">
-                <figcaption>
-                  <h5>Cappuccino</h5>
-                  <button type="button" class="btn btn-details" data-bs-toggle="modal" data-bs-target="#itemModal" data-description="A light, foamy cappuccino is a beloved drink for many coffee enthusiasts!">More Details</button>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ==== TEAM MEMBERS ==== -->
     <section id="team">
@@ -332,24 +261,7 @@
     </section>
   </main>
 
-  <!-- ==== FOOTER ==== -->
-  <footer id="footerwrap">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-8">
-          <span class="copyright">Copyright 2026 Design by Section 3</span>
-        </div>
-        <div class="col-md-4">
-          <ul class="list-inline social-buttons">
-            <li class="list-inline-item"><a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-            <li class="list-inline-item"><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
+  
 
   <!-- ==== ITEM DETAILS MODAL (one shared modal, filled from the clicked card by custom-scripts.js) ==== -->
   <div class="modal fade" id="itemModal" tabindex="-1" aria-labelledby="itemModalLabel" aria-hidden="true">
