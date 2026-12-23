@@ -217,9 +217,8 @@
           <div class="col-md-7">
             <strong>Please give us your feedback!</strong>
 
-                 <?php 
-                    
-                    if($feedbackSubmitted===true){
+            <div id="feedback-box">
+            <?php if ($feedbackSubmitted) {
                    ?>
                 
                <div class="alert alert-coffee alert-dismissible fade show " role="alert">
@@ -230,45 +229,32 @@
 
                <?php } ?>
 
-                   <!-- Error Alert -->
-                 <?php if (!empty($errors)): ?>
-
-                    <div class="alert alert-danger" role="alert">
-
-                     <?php foreach ($errors as $error): ?>
-
-                        <p><?= htmlspecialchars($error) ?></p>
-
-                     <?php endforeach; ?>
-
-                    </div>
-
-                  <?php endif; ?>
 
             <?php if (!empty($errors)): ?>
               <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars(implode(' ', $errors)); ?></div>
             <?php endif; ?>
-            <form id="contact-form" class="form" method="post" action="" novalidate>
+            <form id="contact-form" class="form" method="post" action="index.php?page=home#contact" novalidate>
               <div class="row g-3">
                 <div class="col-12">
                   <label for="name" class="visually-hidden">Name</label>
-                  <input class="form-control" id="name" name="name" placeholder="Name" type="text" autocomplete="name" required>
+                  <input class="form-control" id="name" name="name" placeholder="Name" type="text" value="<?= htmlspecialchars($old['name']) ?>" autocomplete="name" required>
                   <div class="invalid-feedback">Please tell us your name.</div>
                 </div>
                 <div class="col-12">
                   <label for="email" class="visually-hidden">Email</label>
-                  <input class="form-control" id="email" name="email" placeholder="Email" type="email" autocomplete="email" required>
+                  <input class="form-control" id="email" name="email" placeholder="Email" type="email" value="<?= htmlspecialchars($old['email']) ?>" autocomplete="email" required>
                   <div class="invalid-feedback">Please enter a valid email address.</div>
                 </div>
                 <div class="col-12">
                   <label for="message" class="visually-hidden">Message</label>
-                  <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5" required></textarea>
+                  <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5" required><?= htmlspecialchars($old['message']) ?></textarea>
                 </div>
                 <div class="col-12 text-start">
                   <button class="btn btn-lg btn-coffee" type="submit">Send Message</button>
                 </div>
               </div>
             </form>
+            </div>
           </div>
 
           <div class="col-md-5">

@@ -1,7 +1,6 @@
 <?php
 require_once dirname(__DIR__, 2) . '/core/constants/Dir.php';
 require_once dirname(__DIR__, 2) . Dir::DATABASE;
-require_once dirname(__DIR__, 2) . Dir::CUSTOMER_MODEL;
 
 class OrderModel
 {
@@ -12,7 +11,7 @@ class OrderModel
         $this->db = Database::connect();
     }
 
-    // Saves an order, its items, and the reservation on the customer. Returns the new order id.
+    // Saves an order (with its table) and its items. Returns the new order id.
     // $items: [product id => quantity]
     public function place($customerId, $table, $items)
     {
@@ -22,7 +21,6 @@ class OrderModel
         try {
             $orderId = $this->addOrder($customerId, $table);
             $this->addItems($orderId, $items);
-            (new CustomerModel())->setReservation($customerId, $table, $orderId);
 
             mysqli_commit($this->db);
         } catch (Throwable $e) {

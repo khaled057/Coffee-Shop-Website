@@ -39,13 +39,15 @@
                 Cart <span class="badge" id="cart-count">0</span>
               </button>
             </li>
-            <li class="nav-item">
-              <?php if (isset($_SESSION['customer'])): ?>
-                <a class="nav-link" href="index.php?page=logout">Logout</a>
-              <?php else: ?>
-                <a class="nav-link" href="index.php?page=login">Login</a>
-              <?php endif; ?>
-            </li>
+            <li class="nav-item ms-lg-3">
+          <div class="nav-account">
+          <?php if (isset($_SESSION['customer'])): ?>
+          <a href="index.php?page=logout" class="btn btn-account">Logout</a>
+          <?php else: ?>
+          <a href="index.php?page=login" class="btn btn-account">Login</a>
+           <?php endif; ?>      
+          </div>            
+          </li>
           </ul>
         </div>
       </div>

@@ -57,13 +57,4 @@ class CustomerModel
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
     }
-
-    // Saves the table and the order of the customer's latest reservation
-    public function setReservation($customerId, $table, $orderId)
-    {
-        $stmt = mysqli_prepare($this->db, "UPDATE customer SET table_reserved = ?, order_id = ? WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "iii", $table, $orderId, $customerId);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
-    }
 }

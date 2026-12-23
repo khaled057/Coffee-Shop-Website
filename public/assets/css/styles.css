@@ -143,6 +143,36 @@ strong {
 	font-weight: 600;
 }
 
+/* Login / Logout in the navbar */
+.nav-account {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 8px;
+	white-space: nowrap;
+}
+
+.nav-greeting {
+	color: var(--coffee-brown);
+	font-weight: 600;
+}
+
+.btn-account {
+	--bs-btn-color: var(--coffee-brown);
+	--bs-btn-bg: var(--coffee-accent);
+	--bs-btn-border-color: var(--coffee-accent);
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: var(--coffee-brown);
+	--bs-btn-hover-border-color: var(--coffee-brown);
+	--bs-btn-active-color: #fff;
+	--bs-btn-active-bg: var(--coffee-brown);
+	--bs-btn-active-border-color: var(--coffee-brown);
+	--bs-btn-focus-shadow-rgb: 232, 154, 47;
+	--bs-btn-padding-x: 20px;
+	--bs-btn-border-radius: 15px 0 15px 0; /* same shape as the active nav link */
+	font-weight: 600;
+}
+
 /* ===============================================
    Alerts
    ============================================== */

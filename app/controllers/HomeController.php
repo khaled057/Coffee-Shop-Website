@@ -8,13 +8,18 @@ class HomeController
     public function index()
     {
         $errors = [];
-        $feedbackSubmitted = false;
+        // Set after a successful send, shown once
+        $feedbackSubmitted = !empty($_SESSION['feedback_sent']);
+        unset($_SESSION['feedback_sent']);
+        $old = ['name' => '', 'email' => '', 'message' => ''];
 
         // The contact form on the home page posts here
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = trim($_POST['name'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $message = trim($_POST['message'] ?? '');
+
+            $old = compact('name', 'email', 'message');
 
             if ($name === '') {
                 $errors[] = 'Name is required.';
@@ -30,7 +35,10 @@ class HomeController
 
             if (empty($errors)) {
                 if ((new FeedbackModel())->save($name, $email, $message)) {
-                    $feedbackSubmitted = true;
+                    // Redirect, so a page refresh cannot save the same feedback twice
+                    $_SESSION['feedback_sent'] = true;
+                    header('Location: index.php?page=home#contact');
+                    exit;
                 } else {
                     $errors[] = 'Something went wrong. Please try again.';
                 }

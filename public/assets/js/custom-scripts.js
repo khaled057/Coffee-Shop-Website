@@ -67,7 +67,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // 3. Bootstrap form validation
+    // 3. Feedback form: send it without reloading, so the page stays where it is
+
+    document.addEventListener('submit', async (event) => {
+        const form = event.target;
+        if (form.id !== 'contact-form') {
+            return;
+        }
+        event.preventDefault();
+
+        const button = form.querySelector('[type="submit"]');
+        button.disabled = true;
+
+        try {
+            const response = await fetch(form.getAttribute('action'), {
+                method: 'POST',
+                body: new FormData(form)
+            });
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const result = page.getElementById('feedback-box');
+            if (!response.ok || !result) {
+                throw new Error('Unexpected response');
+            }
+            // The server's answer holds the thank-you or error message
+            document.getElementById('feedback-box').replaceWith(result);
+        } catch (error) {
+            button.disabled = false;
+            alert('Your message could not be sent. Please try again.');
+        }
+    });
+
+
+    // 4. Bootstrap form validation
 
     document.querySelectorAll('.needs-validation').forEach((form) => {
         form.addEventListener('submit', (event) => {

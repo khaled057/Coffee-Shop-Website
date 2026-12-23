@@ -41,17 +41,14 @@
             <a class="nav-link" href="/Coffee-Shop-Website/public/#contact">Get In Touch</a>
           </li>
         </ul>
-
-        <!-- Login link, or a greeting and logout link when a customer is logged in -->
-        <nav class="login-navbar">
-          <?php if (isset($_SESSION['customer'])): ?>
-            <span class="nav-greeting">Hi, <?= htmlspecialchars(explode(' ', $_SESSION['customer']['name'])[0]) ?></span>
-            <a href="?page=logout" class="back-home">Logout</a>
-          <?php else: ?>
-            <a href="?page=login" class="back-home">login</a>
-          <?php endif; ?>
-        </nav>
-      </div>
+        <!-- Login button, or a greeting and Logout button (shared by both navbars) -->
+     <div class="nav-account">
+      <?php if (isset($_SESSION['customer'])): ?>
+      <span class="nav-greeting">Hi, <?= htmlspecialchars(explode(' ', $_SESSION['customer']['name'])[0]) ?></span>
+      <a href="index.php?page=logout" class="btn btn-account">Logout</a>
+       <?php else: ?>
+       <a href="index.php?page=login" class="btn btn-account">Login</a>
+       <?php endif; ?>      
     </div>
   </nav>
 </div>
