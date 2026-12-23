@@ -1,0 +1,54 @@
+-- Customer table for the Coffee Shop project
+-- Database name, user and password match config/Database.php
+
+CREATE DATABASE IF NOT EXISTS coffee_shop
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE coffee_shop;
+
+CREATE TABLE IF NOT EXISTS customer (
+    id               INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+    name             VARCHAR(255)     NOT NULL,
+    phone_number     VARCHAR(255)      NOT NULL,
+    email            VARCHAR(255)     NOT NULL,
+    password         VARCHAR(255)     NOT NULL, -- added for login Process
+    PRIMARY KEY (id),
+    UNIQUE KEY (email)            -- the same customer is never saved twice
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS product (
+    id              INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+    name            VARCHAR(255)     NOT NULL,
+    price           INT UNSIGNED     NOT NULL,
+    description     TEXT,
+    image_name      VARCHAR(255),
+    PRIMARY KEY (id),
+    UNIQUE KEY (image_name)  -- one product per image file
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS orders (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    customer_id  INT UNSIGNED NOT NULL,
+    table_reserved TINYINT UNSIGNED NULL,   -- table number of this order
+    order_date   DATE         NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY (table_reserved), -- a table is reserved only once
+    FOREIGN KEY (customer_id) REFERENCES customer (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_item ( -- another table for order item to reference both product and orders.
+    order_id     INT UNSIGNED      NOT NULL,
+    product_id   INT UNSIGNED      NOT NULL,
+    quantity     SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    PRIMARY KEY (order_id, product_id),              -- one row per product per order
+    FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE, -- to delete order_id if order is deleted.
+    FOREIGN KEY (product_id) REFERENCES product (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS feedback (
+    id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name      VARCHAR(255) NOT NULL,
+    email     VARCHAR(255) NOT NULL,
+    message   TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
