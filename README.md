@@ -24,7 +24,7 @@
 - [x] A Customer can't make a reservation without login.
 - [x] A Customer's data gets filled when they try to make a reservation.
 - [x] ItemModals should be filled by PHP only.
-- [ ] Make sure you don’t have any duplicates of data and keep your design clean.
+- [x] Make sure you don’t have any duplicates of data and keep your design clean.
 ### Other
 - [x] Arabic Comments should be deleted.
 
